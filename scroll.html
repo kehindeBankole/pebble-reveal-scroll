@@ -1,0 +1,67 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      section {
+        padding: 20px;
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <section><h1>HELLO WORLD</h1></section>
+
+    <section class="to-expand"><h1>HELLO WORLD AGAIN</h1></section>
+    <section class="to-expand"><h1>HELLO WORLD AGAIN</h1></section>
+    <section class="to-expand"><h1>HELLO WORLD AGAIN</h1></section>
+    <section class="to-expand"><h1>HELLO WORLD AGAIN</h1></section>
+  </body>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const colors = [
+      "#ff4d4d",  
+      "#4d79ff", 
+      "#4dff88", 
+      "#ffb84d", 
+      "#cc4dff", 
+      "#4dffff" 
+    ];
+
+    gsap.utils.toArray(".to-expand").forEach((section, index) => {
+ 
+      section.style.backgroundColor = colors[index % colors.length];
+
+      gsap.set(section, {
+        yPercent: -50,
+        scale: 0.3,
+      });
+
+      gsap.to(section, {
+        scale: 1,
+        yPercent: 0,
+        height:'100vh',
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top bottom",
+          end: "top top",
+          scrub: 1,
+          markers: true,
+        },
+      });
+    });
+  </script>
+</html>
